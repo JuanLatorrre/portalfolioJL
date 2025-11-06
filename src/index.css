@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply font-body bg-dark-950 text-white overflow-x-hidden antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold;
+  }
+}
+
+@layer components {
+  .hero-title {
+    @apply text-4xl md:text-6xl lg:text-8xl font-display font-black tracking-tighter;
+  }
+  
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-8;
+  }
+  
+  .highlight {
+    @apply relative inline-block;
+  }
+  
+  .highlight::after {
+    @apply content-[''] absolute -bottom-2 left-0 w-full h-1 bg-primary rounded-full transform scale-x-0 origin-bottom-left transition-transform duration-300;
+  }
+  
+  .highlight:hover::after {
+    @apply scale-x-100;
+  }
+  
+  .noise-bg {
+    @apply relative;
+  }
+  
+  .noise-bg::before {
+    @apply content-[''] absolute inset-0 bg-noise opacity-[0.03] pointer-events-none z-10;
+  }
+  
+  .gradient-text {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary;
+  }
+  
+  .glowing {
+    @apply relative;
+  }
+  
+  .glowing::before {
+    @apply content-[''] absolute -inset-0.5 bg-gradient-to-r from-primary to-secondary rounded-lg blur opacity-50 group-hover:opacity-100 transition duration-1000 group-hover:duration-300;
+  }
+  
+  .nav-link {
+    @apply relative text-white/80 hover:text-white transition-colors duration-300 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full;
+  }
+  
+  .nav-link.active {
+    @apply text-white after:w-full;
+  }
+  
+  .animated-card {
+    @apply relative overflow-hidden bg-dark-900/50 rounded-xl border border-dark-800/50 p-6 hover:shadow-xl hover:shadow-primary/5 transition-all duration-500 hover:-translate-y-1;
+  }
+  
+  .animated-card::before {
+    @apply content-[''] absolute -inset-0.5 bg-gradient-to-r from-primary/30 to-secondary/30 rounded-xl blur opacity-0 transition duration-700 -z-10;
+  }
+  
+  .animated-card:hover::before {
+    @apply opacity-100;
+  }
+  
+  .button-primary {
+    @apply relative inline-flex items-center justify-center px-6 py-3 overflow-hidden font-medium text-white transition duration-300 ease-out border-2 border-primary rounded-full shadow-md;
+  }
+  
+  .button-primary span {
+    @apply relative w-full text-center transition-colors duration-300 ease-in-out group-hover:text-white;
+  }
+  
+  .button-primary::before {
+    @apply absolute inset-0 w-full h-full bg-gradient-to-r from-primary to-primary-600 scale-x-0 origin-top-left transition-transform ease-out duration-500 group-hover:scale-x-100;
+  }
+  
+  .custom-cursor {
+    @apply fixed w-8 h-8 rounded-full pointer-events-none mix-blend-difference z-50 transition duration-150 ease-out transform -translate-x-1/2 -translate-y-1/2;
+  }
+}
+
+.parallax-wrapper {
+  height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  perspective: 10px;
+}
+
+.parallax-content {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  z-index: -1;
+}
+
+.parallax-layer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.parallax-layer-back {
+  transform: translateZ(-10px) scale(2);
+}
+
+.parallax-layer-mid {
+  transform: translateZ(-5px) scale(1.5);
+}
+
+.parallax-layer-front {
+  transform: translateZ(0);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101010;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 45, 85, 0.5);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 45, 85, 0.8);
+}
+
+/* Grain effect */
+.grain {
+  position: fixed;
+  top: -150%;
+  left: -50%;
+  right: -50%;
+  bottom: -150%;
+  width: 300%;
+  height: 300%;
+  background-image: url('/src/assets/noise.png');
+  background-size: 200px;
+  background-repeat: repeat;
+  opacity: 0.02;
+  animation: grain 8s steps(10) infinite;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0%); }
+  70% { transform: translate(0%, 15%); }
+  80% { transform: translate(3%, 35%); }
+  90% { transform: translate(-10%, 10%); }
+}
